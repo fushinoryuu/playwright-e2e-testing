@@ -58,13 +58,13 @@ Each phase ends with a gate. The next phase starts only when the gate is met.
 
 - [x] Pick the frontend and backend
 - [x] Add secret scanning, using the `secret-scanner` workflow from [gha-workflows](https://github.com/fushinoryuu/gha-workflows)
-- [ ] Scaffold the repo with TypeScript, Playwright config, lint and formatting
+- [x] Scaffold the repo with TypeScript, Playwright config, lint and formatting
 - [ ] Write Dockerfiles for the backend and frontend, with pinned Bun and Node versions
 - [ ] Run both apps with Docker Compose, each pinned to a specific commit
 - [ ] Point the frontend at the backend API by setting `VITE_API_HOST` (without `/api`) in Compose, with defaults so no `.env` is required, and fix CORS if needed
 - [ ] Intercept requests for external fonts and icons, and serve local copies
 - [ ] Confirm the pair covers auth, article CRUD, favorites, follows, comments and tags
-- [ ] Set up Playwright projects for desktop, Android (Chromium) and iPhone (WebKit)
+- [x] Set up Playwright projects for desktop, Android (Chromium) and iPhone (WebKit)
 - [ ] Write one smoke test: create an article through the API, load the home page and see it in the feed
 
 **Gate:** the smoke test passes on desktop and mobile projects, locally and in GitHub Actions.
