@@ -4,7 +4,7 @@ Playwright end-to-end tests in TypeScript against a RealWorld (Conduit) app. Thi
 
 ## Where things are
 
-- [README.md](README.md): expected tools, setup, commands.
+- [README.md](README.md): only a title for now. Setup steps arrive with ETP-10.
 - [docs/ROADMAP.md](docs/ROADMAP.md): the goal, phases, gates, planned repo layout and decisions. It is a living document.
 - [.github/pull_request_template.md](.github/pull_request_template.md): the PR body.
 - Shared GitHub Actions live in [gha-workflows](https://github.com/fushinoryuu/gha-workflows). Reuse them where possible, and suggest a new shared one when it makes sense.
