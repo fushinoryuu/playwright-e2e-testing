@@ -57,7 +57,7 @@ Each phase ends with a gate. The next phase starts only when the gate is met.
 ### Phase 1: Foundation
 
 - [x] Pick the frontend and backend
-- [ ] Add secret scanning, using the `secret-scanner` workflow from [gha-workflows](https://github.com/fushinoryuu/gha-workflows)
+- [x] Add secret scanning, using the `secret-scanner` workflow from [gha-workflows](https://github.com/fushinoryuu/gha-workflows)
 - [ ] Scaffold the repo with TypeScript, Playwright config, lint and formatting
 - [ ] Write Dockerfiles for the backend and frontend, with pinned Bun and Node versions
 - [ ] Run both apps with Docker Compose, each pinned to a specific commit
