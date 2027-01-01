@@ -1,0 +1,11 @@
+{
+  "name": "playwright-e2e-testing",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}
