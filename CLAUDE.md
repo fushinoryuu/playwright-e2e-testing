@@ -12,7 +12,11 @@ Playwright end-to-end tests in TypeScript against a RealWorld (Conduit) app. Thi
 ## Commands
 
 - `npm ci` installs. The Node version is in `.nvmrc`.
-- `npm run format:check` checks formatting with Prettier, and `npm run format` fixes it. Run the check before saying work is done.
+- `npx playwright install chromium webkit` downloads the browsers, once per Playwright version.
+- `npm test` runs the Playwright tests. The projects are `desktop`, `android` and `iphone`.
+- `npm run lint` runs ESLint, and `npm run typecheck` runs the TypeScript compiler without output.
+- `npm run format:check` checks formatting with Prettier, and `npm run format` fixes it.
+- Run the lint, type check and format check before saying work is done.
 
 ## How to work with me
 
@@ -20,6 +24,7 @@ Playwright end-to-end tests in TypeScript against a RealWorld (Conduit) app. Thi
 
 - Never commit or push. I do that, even when a plan you proposed includes it.
 - I create branches. Give me the branch name (`ETP-<n>-short-name`) and the commit commands.
+- Split the work into small commits, not one big one. Each holds files that belong together and leaves the branch working. Give a `git add` and `git commit` pair for each.
 
 **Pull requests**
 

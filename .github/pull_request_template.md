@@ -14,7 +14,7 @@ Jira: [ETP-](https://fushinoryuu.atlassian.net/browse/ETP-)
 
 ## Checks
 
-- [ ] `npm run format:check` passes
+- [ ] `npm run format:check`, `npm run lint` and `npm run typecheck` pass
 - [ ] The ticket's acceptance criteria are met, or the gaps are listed below
 - [ ] If tests changed: they pass on the desktop, Android and iPhone projects
 - [ ] If a test hits a real app bug: it is marked with `test.fail()` and linked to an issue
