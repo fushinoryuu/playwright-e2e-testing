@@ -35,10 +35,10 @@ Show how I design, run and report on a reliable end-to-end suite, using an exist
 
 RealWorld is a Medium-style clone. Its implementations follow one shared API spec, so a frontend and backend can be mixed.
 
-| Part | Implementation | Stack | Setup |
-| --- | --- | --- | --- |
-| Frontend | [mutoe/vue3-realworld-example-app](https://github.com/mutoe/vue3-realworld-example-app) | Vue 3, Vite, TypeScript, Pinia, pnpm | `pnpm install`, then `pnpm dev` |
-| Backend | [nitro-prisma-zod-realworld-example-app](https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app) | Nitro, Prisma, Zod, Bun, SQLite | Clone with submodules, `make setup`, `make run` |
+| Part     | Implementation                                                                                                     | Stack                                | Setup                                           |
+| -------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------ | ----------------------------------------------- |
+| Frontend | [mutoe/vue3-realworld-example-app](https://github.com/mutoe/vue3-realworld-example-app)                            | Vue 3, Vite, TypeScript, Pinia, pnpm | `pnpm install`, then `pnpm dev`                 |
+| Backend  | [nitro-prisma-zod-realworld-example-app](https://github.com/realworld-apps/nitro-prisma-zod-realworld-example-app) | Nitro, Prisma, Zod, Bun, SQLite      | Clone with submodules, `make setup`, `make run` |
 
 Notes:
 
@@ -131,21 +131,21 @@ Pinning the app versions keeps results repeatable. When a test fails, a reader c
 
 ## Decisions
 
-| Decision | Reason |
-| --- | --- |
-| Nitro backend | TypeScript, and listed as passing the API spec tests |
-| Vue 3 frontend | TypeScript and Vite, last pushed Aug 2026 when chosen |
+| Decision              | Reason                                                              |
+| --------------------- | ------------------------------------------------------------------- |
+| Nitro backend         | TypeScript, and listed as passing the API spec tests                |
+| Vue 3 frontend        | TypeScript and Vite, last pushed Aug 2026 when chosen               |
 | Shared GitHub Actions | Reuse existing ones, and create new shared ones when it makes sense |
 
 ## Risks
 
-| Risk | Plan |
-| --- | --- |
-| The repo looks like a copy of the app's own tests | Write every test from scratch, and explain the strategy in the README |
-| The chosen apps are buggy or unmaintained | Pin versions, and record any workaround |
-| Flaky tests from timing | Seed data through the API, rely on auto-waiting and avoid fixed sleeps |
-| The AI agent features change or disappoint | Keep the experiment to one feature, and report what happened either way |
-| The project grows past the time available | Phases 1 to 3 are enough to stand alone |
+| Risk                                              | Plan                                                                    |
+| ------------------------------------------------- | ----------------------------------------------------------------------- |
+| The repo looks like a copy of the app's own tests | Write every test from scratch, and explain the strategy in the README   |
+| The chosen apps are buggy or unmaintained         | Pin versions, and record any workaround                                 |
+| Flaky tests from timing                           | Seed data through the API, rely on auto-waiting and avoid fixed sleeps  |
+| The AI agent features change or disappoint        | Keep the experiment to one feature, and report what happened either way |
+| The project grows past the time available         | Phases 1 to 3 are enough to stand alone                                 |
 
 ## Open questions
 
