@@ -21,7 +21,7 @@ Show how I design, run and report on a reliable end-to-end suite, using an exist
 - A GitHub Actions workflow with sharding, failure traces and a published report
 - Automated accessibility checks and visual regression on a few key pages
 - A short write-up of an AI-assisted testing experiment
-- Every test passing on desktop and emulated mobile browsers, using Playwright device profiles
+- Every test passing on desktop and emulated mobile browsers, using Playwright device profiles. A test that hits a real app bug is marked with `test.fail()` and linked to an issue.
 
 **Out of scope**
 
@@ -44,7 +44,9 @@ Notes:
 
 - The backend API runs at `http://localhost:3000/api`.
 - The RealWorld README lists this backend as passing the full API spec test suite.
-- The backend ships no Docker setup, so this repo provides it.
+- This repo provides the Docker setup for both apps. The backend ships none.
+- The backend has no way to delete users or reset data, so each run starts with an empty database.
+- The frontend loads fonts and icons from Google Fonts and the Ionicons CDN.
 - The frontend has its own `playwright/` folder. Only the app is used here, and every test is written from scratch.
 - The API spec (`specs/api`) in the RealWorld repo is a reference for scenarios.
 
@@ -55,20 +57,23 @@ Each phase ends with a gate. The next phase starts only when the gate is met.
 ### Phase 1: Foundation
 
 - [x] Pick the frontend and backend
-- [ ] Add secret scanning, using the existing shared action
+- [ ] Add secret scanning, using the `secret-scanner` workflow from [gha-workflows](https://github.com/fushinoryuu/gha-workflows)
 - [ ] Scaffold the repo with TypeScript, Playwright config, lint and formatting
-- [ ] Write a Dockerfile for the backend
+- [ ] Write Dockerfiles for the backend and frontend, with pinned Bun and Node versions
 - [ ] Run both apps with Docker Compose, each pinned to a specific commit
-- [ ] Point the frontend at the backend API (check its root `.env`), and fix CORS if needed
+- [ ] Point the frontend at the backend API by setting `VITE_API_HOST` (without `/api`) in Compose, with defaults so no `.env` is required, and fix CORS if needed
+- [ ] Intercept requests for external fonts and icons, and serve local copies
 - [ ] Confirm the pair covers auth, article CRUD, favorites, follows, comments and tags
 - [ ] Set up Playwright projects for desktop, Android (Chromium) and iPhone (WebKit)
-- [ ] Write one smoke test: load the home page and see the article feed
+- [ ] Write one smoke test: create an article through the API, load the home page and see it in the feed
 
 **Gate:** the smoke test passes on desktop and mobile projects, locally and in GitHub Actions.
 
 ### Phase 2: Core journeys and test data
 
-- [ ] Add fixtures that create users and articles through the API and clean up afterward
+- [ ] Add fixtures that create users and articles through the API, with unique data for each test
+- [ ] Start each run with a fresh database instead of cleaning up afterward
+- [ ] Avoid assertions on counts or ordering in the global feed and tag list, which parallel tests share
 - [ ] Reuse a logged-in session instead of logging in through the UI each time
 - [ ] Cover sign up and login, article create, edit and delete, favorites, follows and comments
 - [ ] Use role-based locators and keep tests independent of each other
@@ -80,7 +85,7 @@ Each phase ends with a gate. The next phase starts only when the gate is met.
 - [ ] Start the apps with Docker Compose inside the workflow
 - [ ] Shard tests across jobs
 - [ ] Allow retries in CI only, and capture a trace on the first retry
-- [ ] Publish the HTML report and keep traces from failed runs
+- [ ] Merge the shard reports into one HTML report, publish it and keep traces from failed runs
 - [ ] Keep a simple flake log of tests that needed a retry
 - [ ] Reuse existing shared actions wherever possible, and create new ones when it makes sense
 
@@ -90,6 +95,8 @@ Each phase ends with a gate. The next phase starts only when the gate is met.
 
 - [ ] Add axe-core checks to key pages through `@axe-core/playwright`
 - [ ] Add screenshot comparisons for three to five stable pages, with a separate baseline for each project
+- [ ] Generate and compare baselines in the Playwright Docker image, both locally and in CI, and make sure the apps are reachable from inside the container
+- [ ] Mock API responses for screenshots of pages that show shared data, such as the home page
 - [ ] List known issues in the README instead of hiding them
 
 **Gate:** both checks run in CI, and every known issue is documented.
@@ -110,6 +117,7 @@ Tests are grouped by feature, and shared setup lives outside the tests.
 ```text
 playwright-e2e-testing/
   .github/workflows/e2e.yml
+  docker/                   # Dockerfiles for the backend and frontend
   docker-compose.yml        # frontend and backend, versions pinned
   playwright.config.ts
   tests/
@@ -123,19 +131,21 @@ playwright-e2e-testing/
   docs/
     decisions/              # why this app, why these layers
     ai-experiment.md
+    ROADMAP.md
   README.md
-  ROADMAP.md
 ```
 
 Pinning the app versions keeps results repeatable. When a test fails, a reader can tell whether the app changed or the test did.
 
 ## Decisions
 
-| Decision              | Reason                                                              |
-| --------------------- | ------------------------------------------------------------------- |
-| Nitro backend         | TypeScript, and listed as passing the API spec tests                |
-| Vue 3 frontend        | TypeScript and Vite, last pushed Aug 2026 when chosen               |
-| Shared GitHub Actions | Reuse existing ones, and create new shared ones when it makes sense |
+| Decision                                            | Reason                                                                    |
+| --------------------------------------------------- | ------------------------------------------------------------------------- |
+| Nitro backend                                       | TypeScript, and listed as passing the API spec tests                      |
+| Vue 3 frontend                                      | TypeScript and Vite, last pushed Aug 2026 when chosen                     |
+| Shared GitHub Actions                               | Reuse existing ones, and create new shared ones when it makes sense       |
+| App bugs are marked with `test.fail()` and an issue | The apps stay unmodified, the suite stays green and the bug stays visible |
+| Fresh database for each run                         | The backend can't delete users or reset data                              |
 
 ## Risks
 
