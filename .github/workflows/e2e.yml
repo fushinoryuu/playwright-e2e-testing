@@ -1,0 +1,33 @@
+# Checks that both apps under test build, start and survive a restart.
+# It runs no tests yet.
+name: E2E
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  apps:
+    name: start-apps
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build and start the apps
+        run: docker compose up --build --wait --wait-timeout 180
+
+      # A restart mounts the in-memory database folder again, which has broken the backend before.
+      - name: Restart the apps
+        run: |
+          docker compose restart
+          docker compose up --wait --wait-timeout 180
+
+      - name: Show the app logs
+        if: failure()
+        run: docker compose logs
