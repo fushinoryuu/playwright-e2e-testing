@@ -4,8 +4,9 @@ Playwright end-to-end tests in TypeScript against a RealWorld (Conduit) app. Thi
 
 ## Where things are
 
-- [README.md](README.md): only a title for now. Setup steps arrive with ETP-10.
+- [README.md](README.md): how to run the apps. Full setup steps arrive with ETP-10.
 - [docs/ROADMAP.md](docs/ROADMAP.md): the goal, phases, gates, planned repo layout and decisions. It is a living document.
+- [docs/decisions/](docs/decisions/): why things are set up as they are, including known app bugs.
 - [.github/pull_request_template.md](.github/pull_request_template.md): the PR body.
 - Shared GitHub Actions live in [gha-workflows](https://github.com/fushinoryuu/gha-workflows). Reuse them where possible, and suggest a new shared one when it makes sense.
 
@@ -13,6 +14,7 @@ Playwright end-to-end tests in TypeScript against a RealWorld (Conduit) app. Thi
 
 - `npm ci` installs. The Node version is in `.nvmrc`.
 - `npx playwright install chromium webkit` downloads the browsers, once per Playwright version.
+- `docker compose up --build --wait` starts the frontend (port 4173) and backend (port 3000), and `docker compose down` stops them. Data is cleared on every start. The app commits are pinned in `docker-compose.yml`.
 - `npm test` runs the Playwright tests. The projects are `desktop`, `android` and `iphone`.
 - `npm run lint` runs ESLint, and `npm run typecheck` runs the TypeScript compiler without output.
 - `npm run format:check` checks formatting with Prettier, and `npm run format` fixes it.
