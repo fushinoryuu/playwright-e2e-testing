@@ -19,6 +19,21 @@ updates:
           - minor
           - patch
 
+  # Base images in the Dockerfiles. docker-compose.yml pulls no images of its own.
+  # The app commits in docker-compose.yml are not covered and are updated by hand.
+  - package-ecosystem: docker
+    directory: /docker
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      docker-minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
   # Node: package.json and package-lock.json
   - package-ecosystem: npm
     directory: /
