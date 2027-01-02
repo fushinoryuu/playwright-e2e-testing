@@ -1,0 +1,46 @@
+# The app under test. Start it with: docker compose up --build --wait
+# Each app is pinned to a commit with APP_COMMIT. No .env file is needed.
+name: conduit
+
+services:
+  backend:
+    build:
+      context: ./docker
+      dockerfile: backend.Dockerfile
+      args:
+        # realworld-apps/nitro-prisma-zod-realworld-example-app
+        APP_COMMIT: 80a168e455e78cb6f8c17f2d87af4a9ff3616b35
+    environment:
+      # A made-up value for local and CI use. The app only ever holds test data.
+      JWT_SECRET: ${JWT_SECRET:-local-test-only-secret}
+    ports:
+      # Only reachable from this machine.
+      - '127.0.0.1:3000:3000'
+    tmpfs:
+      # Held in memory. Without the mode, the app's user cannot write here after a restart.
+      - /data:mode=1777
+    healthcheck:
+      test: ['CMD', 'bun', '-e', "process.exit((await fetch('http://localhost:3000/api/tags')).ok ? 0 : 1)"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  frontend:
+    build:
+      context: ./docker
+      dockerfile: frontend.Dockerfile
+      args:
+        # mutoe/vue3-realworld-example-app
+        APP_COMMIT: 741c215ef0f674f90fcb03c5493a1b3a3a7f1b03
+        # The address the browser uses for the backend, without /api.
+        VITE_API_HOST: ${VITE_API_HOST:-http://localhost:3000}
+    ports:
+      - '127.0.0.1:4173:4173'
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'node', '-e', "fetch('http://localhost:4173').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
